@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <script src='https://kit.fontawesome.com/a076d05399.js' crossorigin='anonymous'></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>SMARTCRM</title>
+</head>
+<body>
+    <h1>
+        Editar Cliente
+    </h1>
+    
+    <form id="editar-cliente" action="/toast-cliente" method="POST">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" value="{{ cliente.nome }}"><br><br>
+        <label for="empresa">Empresa:</label>
+        <select id="empresa" name="empresa">
+                <option value="coca-cola"> Coca-cola </option>
+                <option value="pepsi"> Pepsi </option>
+                <option value="samsung"> Samsung </option>
+                <option value="lg"> LG </option>
+        </select><br><br>
+        <label for="status">Status:</label>
+        <select id="status" name="status">
+                <option value="True"> Ativo </option>
+                <option value="False"> Inativo </option>
+        </select><br><br>
+        <button type="submit" name="id" value="{{ cliente.id }}" onclick="return confirm('Tem certeza que deseja salvar as alterações?')">Salvar</button>
+    </form>
+</body>
+</html>

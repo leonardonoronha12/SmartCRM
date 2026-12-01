@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src='https://kit.fontawesome.com/a076d05399.js' crossorigin='anonymous'></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>SmartCRM</title>
+
+    <style>
+
+        .header {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #search-bar {
+
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: right;
+            border-style: solid;
+            border-width: 1px;
+            border-color: #000000;
+            border-radius: 5px;
+            height: 42px;
+            padding: 15px;
+        }
+
+        .main {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .numbers {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #numero {
+            font-size: 20px;
+            font-weight: bold;
+            font-family: 'Poppins', sans-serif;
+        }
+        .sub-footer {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        
+        /* Container da tabela */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        /* Estrutura principal da tabela */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        /* Fundo do cabeçalho da tabela */
+        thead {
+            background-color: #f8fafc;
+        }
+
+        /* Títulos das colunas */
+        th {
+            padding: 16px;
+            font-size: 14px;
+            color: #64748b;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Células com os dados dos clientes */
+        td {
+            padding: 18px 16px;
+            font-size: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Efeito ao passar o mouse sobre uma linha */
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="header">
+        <h1 style="padding: 0px;">SmartCRM</h1>
+        <p>Dashboard</p>
+    </div>
+    <div class="main">
+        <p>Clientes</p>
+        <p>Ativos</p>
+        <p>Inativos</p>
+        <p style="color: #00000000;">Inativos</p>
+    </div>
+    <div class="numbers">
+        <p id="numero">5</p>
+        <p id="numero">4</p>
+        <p id="numero">1</p>
+        <p style="color: #00000000;">Inativos</p>
+    </div>
+    <div class="sub-footer">
+        <h4>Gerenciamento de Clientes</h4>
+        <button style="background-color: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;" type="submit" form="cadastro">
+            Novo cliente</button>
+    </div>
+    <div class="table">
+        <div id="search-bar">
+            <form id="cadastro" action="/cadastrar" method="POST">
+                <input type="text" name="nome" placeholder="Pesquisar cliente...">
+            </form>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Empresa</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+            <tbody>
+                {% for cliente in clientes %}
+                <div popover id="delete-{{ cliente.id }}">
+                    <h2>Excluir cliente</h2>
+                    <p>Tem certeza que deseja excluir este cliente?</p>
+                    <form id="excluir" action="/" method="POST">
+                        <button type="submit" name="id" value="{{ cliente.id }}" >Sim</button>
+                        <button type="button" onclick="this.closest('div').hidePopover();">Não</button>
+                    </form>
+                    <button type="button"popovertarget="delete-{{ cliente.id }}"popovertargetaction="hide">Cancelar</button>
+                    </div>
+                    <tr>
+                        <td>{{ cliente.nome }} {{ cliente.sobrenome }}</td>
+
+                        <td>{{ cliente.Empresa }}</td>
+
+                        <td>
+                            {% if cliente.Status %}
+                                <span class="status ativo">Ativo</span>
+                            {% else %}
+                                <span class="status inativo">Inativo</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <form id="Editar" action="/Editar" method="POST">
+                                <button class="btn-editar" name="id" value="{{ cliente.id }}">Editar</button>
+                            </form>                           
+                            <button class="btn-excluir" onclick="document.getElementById('delete-{{ cliente.id }}').showPopover();">Excluir</button>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            </table>
+        </div>
+    <div class="footer">
+        <p>Desenvolvido por Leonardo</p>
+    </div>
+</body>
+</html>
